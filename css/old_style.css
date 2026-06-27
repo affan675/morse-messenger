@@ -1,0 +1,108 @@
+:root {
+    --bg-color: #0a0f0d;
+    --neon-color: #00ffcc;
+    --text-color: #e0e0e0;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: 'Courier New', Courier, monospace;
+    display: flex;
+    justify-content: center;
+    padding: 2rem;
+}
+
+.container {
+    max-width: 600px;
+    width: 100%;
+    text-align: center;
+}
+
+h1 {
+    color: var(--neon-color);
+    text-shadow: 0 0 10px rgba(0, 255, 204, 0.5);
+}
+
+.radar-container {
+    height: 150px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 2rem 0;
+}
+
+.light {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background-color: #112211;
+    border: 2px solid #224422;
+    transition: all 0.05s ease;
+}
+
+/* The active state toggled by JS */
+.light.glow {
+    background-color: var(--neon-color);
+    box-shadow: 0 0 30px var(--neon-color), inset 0 0 20px #ffffff;
+    border-color: #ffffff;
+}
+
+textarea {
+    width: 100%;
+    height: 80px;
+    background: #1a2421;
+    color: var(--neon-color);
+    border: 1px solid var(--neon-color);
+    padding: 10px;
+    font-family: inherit;
+    resize: none;
+}
+
+.buttons {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+button {
+    flex: 1;
+    padding: 10px;
+    background: #112211;
+    color: var(--neon-color);
+    border: 1px solid var(--neon-color);
+    cursor: pointer;
+    text-transform: uppercase;
+    font-weight: bold;
+    transition: all 0.2s;
+}
+
+button:hover {
+    background: var(--neon-color);
+    color: var(--bg-color);
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.transcript-container {
+    margin-top: 2rem;
+    text-align: left;
+    min-height: 50px;
+    padding: 10px;
+    border: 1px dashed #335544;
+}
+
+.char {
+    display: inline-block;
+    padding: 0 2px;
+    font-size: 1.2rem;
+}
+
+.char.active {
+    background-color: var(--neon-color);
+    color: var(--bg-color);
+    font-weight: bold;
+}

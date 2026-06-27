@@ -1,0 +1,580 @@
+/* ============================================================
+   Global Reset & Base Styles – Cyberpunk Aesthetic
+   ============================================================ */
+   * {
+       margin: 0;
+       padding: 0;
+       box-sizing: border-box;
+   }
+   
+   :root {
+       /* Primary palette – deep space + neon cyan */
+       --bg-primary: #0a0f0d;
+       --bg-secondary: #121a17;
+       --bg-panel: rgba(18, 30, 26, 0.85);
+       --neon-cyan: #00ffcc;
+       --neon-blue: #0088ff;
+       --neon-purple: #aa66ff;
+       --text-primary: #e6f5f0;
+       --text-dim: #88b8a8;
+       --border-glow: 0 0 10px rgba(0, 255, 204, 0.3);
+       --box-glow: 0 0 30px rgba(0, 255, 204, 0.15);
+       --font-mono: 'Courier New', 'Fira Code', monospace;
+   }
+   
+   html {
+       scroll-behavior: smooth;
+   }
+   
+   body {
+       background: var(--bg-primary);
+       color: var(--text-primary);
+       font-family: var(--font-mono);
+       display: flex;
+       justify-content: center;
+       align-items: center;
+       min-height: 100vh;
+       padding: 2rem 1.5rem;
+       margin: 0;
+       /* Subtle animated background grid */
+       background-image: 
+           linear-gradient(rgba(0, 255, 204, 0.03) 1px, transparent 1px),
+           linear-gradient(90deg, rgba(0, 255, 204, 0.03) 1px, transparent 1px);
+       background-size: 40px 40px;
+       background-position: center center;
+       animation: gridPulse 8s infinite alternate;
+   }
+   
+   @keyframes gridPulse {
+       0% { opacity: 0.4; }
+       100% { opacity: 1; }
+   }
+   
+   /* ============================================================
+      Main Container – Glassmorphism + Holographic Edge
+      ============================================================ */
+   .container {
+       max-width: 680px;
+       width: 100%;
+       background: var(--bg-panel);
+       backdrop-filter: blur(4px);
+       -webkit-backdrop-filter: blur(4px);
+       border: 1px solid rgba(0, 255, 204, 0.15);
+       border-radius: 32px;
+       padding: 2.5rem 2rem 2rem;
+       box-shadow: 
+           var(--box-glow),
+           inset 0 0 60px rgba(0, 255, 204, 0.02);
+       position: relative;
+       overflow: hidden;
+       transition: box-shadow 0.4s ease;
+   }
+   
+   .container::before {
+       content: '';
+       position: absolute;
+       top: -2px;
+       left: -2px;
+       right: -2px;
+       bottom: -2px;
+       background: linear-gradient(135deg, var(--neon-cyan), var(--neon-blue), var(--neon-purple), var(--neon-cyan));
+       background-size: 300% 300%;
+       z-index: -1;
+       border-radius: 34px;
+       animation: borderGlow 8s ease infinite;
+       opacity: 0.4;
+       filter: blur(2px);
+   }
+   
+   @keyframes borderGlow {
+       0% { background-position: 0% 50%; }
+       50% { background-position: 100% 50%; }
+       100% { background-position: 0% 50%; }
+   }
+   
+   .container:hover {
+       box-shadow: 0 0 50px rgba(0, 255, 204, 0.2), var(--box-glow);
+   }
+   
+   /* ============================================================
+      Headline – Pulsing Neon Text
+      ============================================================ */
+   h1 {
+       font-family: var(--font-mono);
+       font-weight: 700;
+       font-size: 2.8rem;
+       letter-spacing: 4px;
+       text-transform: uppercase;
+       color: var(--neon-cyan);
+       text-shadow: 
+           0 0 10px rgba(0, 255, 204, 0.6),
+           0 0 20px rgba(0, 255, 204, 0.3),
+           0 0 40px rgba(0, 255, 204, 0.15);
+       margin-bottom: 0.2rem;
+       position: relative;
+       display: inline-block;
+       animation: textPulse 3s infinite alternate;
+   }
+   
+   @keyframes textPulse {
+       0% { text-shadow: 0 0 10px rgba(0, 255, 204, 0.6), 0 0 20px rgba(0, 255, 204, 0.3), 0 0 40px rgba(0, 255, 204, 0.15); }
+       100% { text-shadow: 0 0 15px rgba(0, 255, 204, 0.9), 0 0 30px rgba(0, 255, 204, 0.5), 0 0 60px rgba(0, 255, 204, 0.25); }
+   }
+   
+   h1::after {
+       content: '▌';
+       color: var(--neon-cyan);
+       animation: blink 1s step-end infinite;
+       margin-left: 4px;
+   }
+   
+   @keyframes blink {
+       0%, 100% { opacity: 1; }
+       50% { opacity: 0; }
+   }
+   
+   /* ============================================================
+      Radar Container – Concentric Rings + Scanning Effect
+      ============================================================ */
+   .radar-container {
+       position: relative;
+       height: 200px;
+       display: flex;
+       justify-content: center;
+       align-items: center;
+       margin: 1.5rem 0 2rem;
+       /* Create concentric circles via pseudo-elements */
+   }
+   
+   .radar-container::before,
+   .radar-container::after {
+       content: '';
+       position: absolute;
+       border-radius: 50%;
+       border: 1px solid rgba(0, 255, 204, 0.1);
+       pointer-events: none;
+   }
+   
+   .radar-container::before {
+       width: 160px;
+       height: 160px;
+       border-width: 2px;
+       border-color: rgba(0, 255, 204, 0.08);
+   }
+   
+   .radar-container::after {
+       width: 220px;
+       height: 220px;
+       border-width: 1px;
+       border-color: rgba(0, 255, 204, 0.04);
+   }
+   
+   /* Scanning line (animated) */
+   .radar-container .scan-line {
+       position: absolute;
+       top: 50%;
+       left: 50%;
+       width: 140px;
+       height: 140px;
+       transform-origin: center center;
+       background: conic-gradient(from 0deg, transparent 0%, rgba(0, 255, 204, 0.08) 40%, rgba(0, 255, 204, 0.02) 60%, transparent 100%);
+       border-radius: 50%;
+       animation: scanRotate 6s linear infinite;
+       pointer-events: none;
+       mask: radial-gradient(circle at center, transparent 40%, black 41%, black 100%);
+       -webkit-mask: radial-gradient(circle at center, transparent 40%, black 41%, black 100%);
+   }
+   
+   @keyframes scanRotate {
+       0% { transform: translate(-50%, -50%) rotate(0deg); }
+       100% { transform: translate(-50%, -50%) rotate(360deg); }
+   }
+   
+   /* ============================================================
+      The Light – Glowing Orb with Pulse Ring
+      ============================================================ */
+   .light {
+       width: 100px;
+       height: 100px;
+       border-radius: 50%;
+       background: radial-gradient(circle at 30% 30%, #224433, #0a1a14);
+       border: 2px solid rgba(0, 255, 204, 0.2);
+       box-shadow: 
+           inset 0 0 40px rgba(0, 255, 204, 0.05),
+           0 0 20px rgba(0, 255, 204, 0.05);
+       transition: all 0.08s ease;
+       position: relative;
+       z-index: 2;
+   }
+   
+   /* Pulsing ring around the light (inactive state) */
+   .light::before {
+       content: '';
+       position: absolute;
+       inset: -8px;
+       border-radius: 50%;
+       border: 1px solid rgba(0, 255, 204, 0.1);
+       animation: ringPulse 3s ease-in-out infinite;
+       pointer-events: none;
+   }
+   
+   @keyframes ringPulse {
+       0% { transform: scale(1); opacity: 0.4; }
+       50% { transform: scale(1.2); opacity: 0.1; }
+       100% { transform: scale(1); opacity: 0.4; }
+   }
+   
+   /* Glow state – powered up */
+   .light.glow {
+       background: radial-gradient(circle at 30% 30%, #88ffdd, #00ffcc 60%, #0088aa);
+       border-color: #ffffff;
+       box-shadow: 
+           0 0 40px var(--neon-cyan),
+           0 0 80px rgba(0, 255, 204, 0.4),
+           inset 0 0 30px rgba(255, 255, 255, 0.4);
+       transform: scale(1.02);
+       transition: all 0.05s ease;
+   }
+   
+   .light.glow::before {
+       border-color: var(--neon-cyan);
+       animation: ringActive 0.8s ease-in-out infinite alternate;
+   }
+   
+   @keyframes ringActive {
+       0% { transform: scale(1); opacity: 0.8; }
+       100% { transform: scale(1.3); opacity: 0.1; }
+   }
+   
+   /* ============================================================
+      Controls – Textarea & Buttons
+      ============================================================ */
+   .controls {
+       margin-top: 0.5rem;
+   }
+   
+   textarea {
+       width: 100%;
+       height: 90px;
+       background: rgba(10, 20, 17, 0.7);
+       backdrop-filter: blur(2px);
+       color: var(--neon-cyan);
+       border: 1px solid rgba(0, 255, 204, 0.25);
+       border-radius: 12px;
+       padding: 12px 16px;
+       font-family: var(--font-mono);
+       font-size: 1.1rem;
+       line-height: 1.5;
+       resize: vertical;
+       transition: all 0.3s ease;
+       box-shadow: inset 0 0 20px rgba(0, 255, 204, 0.02);
+   }
+   
+   textarea:focus {
+       outline: none;
+       border-color: var(--neon-cyan);
+       box-shadow: 0 0 20px rgba(0, 255, 204, 0.15), inset 0 0 20px rgba(0, 255, 204, 0.05);
+       background: rgba(10, 24, 20, 0.9);
+   }
+   
+   textarea::placeholder {
+       color: var(--text-dim);
+       opacity: 0.6;
+       font-style: italic;
+   }
+   
+   textarea:disabled {
+       opacity: 0.5;
+       cursor: not-allowed;
+       border-color: #335544;
+   }
+   
+   .buttons {
+       display: flex;
+       gap: 14px;
+       margin-top: 18px;
+       flex-wrap: wrap;
+   }
+   
+   button {
+       flex: 1;
+       min-width: 120px;
+       padding: 14px 10px;
+       background: transparent;
+       color: var(--neon-cyan);
+       border: 1px solid var(--neon-cyan);
+       border-radius: 30px;
+       cursor: pointer;
+       font-family: var(--font-mono);
+       font-weight: 600;
+       font-size: 0.9rem;
+       letter-spacing: 1px;
+       text-transform: uppercase;
+       transition: all 0.25s ease;
+       position: relative;
+       overflow: hidden;
+       box-shadow: 0 0 15px rgba(0, 255, 204, 0.05);
+   }
+   
+   /* Button glow underline effect */
+   button::after {
+       content: '';
+       position: absolute;
+       bottom: 0;
+       left: 50%;
+       width: 0;
+       height: 2px;
+       background: var(--neon-cyan);
+       transition: all 0.4s ease;
+       transform: translateX(-50%);
+   }
+   
+   button:hover:not(:disabled)::after {
+       width: 70%;
+   }
+   
+   button:hover:not(:disabled) {
+       background: rgba(0, 255, 204, 0.08);
+       box-shadow: 0 0 30px rgba(0, 255, 204, 0.15);
+       transform: translateY(-2px);
+   }
+   
+   button:active:not(:disabled) {
+       transform: scale(0.96);
+   }
+   
+   button:disabled {
+       opacity: 0.35;
+       cursor: not-allowed;
+       border-color: #335544;
+       color: #669988;
+   }
+   
+   /* Special style for the decode button when active */
+   button.decode-active {
+       background: var(--neon-cyan);
+       color: var(--bg-primary);
+       border-color: var(--neon-cyan);
+       box-shadow: 0 0 40px rgba(0, 255, 204, 0.4);
+   }
+   
+   button.decode-active::after {
+       width: 70%;
+       background: var(--bg-primary);
+   }
+   
+   button.decode-active:hover:not(:disabled) {
+       background: #88ffdd;
+       box-shadow: 0 0 60px rgba(0, 255, 204, 0.6);
+   }
+   
+   /* ============================================================
+      Transcript Container – Cyberpunk Terminal
+      ============================================================ */
+   .transcript-container {
+       margin-top: 2.2rem;
+       padding: 16px 18px;
+       background: rgba(0, 10, 8, 0.5);
+       backdrop-filter: blur(2px);
+       border: 1px solid rgba(0, 255, 204, 0.1);
+       border-radius: 16px;
+       min-height: 70px;
+       box-shadow: inset 0 0 40px rgba(0, 255, 204, 0.02);
+       transition: border-color 0.3s ease;
+   }
+   
+   .transcript-container h3 {
+       font-size: 0.8rem;
+       letter-spacing: 2px;
+       text-transform: uppercase;
+       color: var(--text-dim);
+       margin-bottom: 8px;
+       font-weight: 400;
+       opacity: 0.7;
+       display: flex;
+       align-items: center;
+       gap: 8px;
+   }
+   
+   .transcript-container h3::before {
+       content: '▶';
+       color: var(--neon-cyan);
+       font-size: 0.7rem;
+   }
+   
+   #transcript {
+       font-family: var(--font-mono);
+       font-size: 1.3rem;
+       line-height: 1.8;
+       min-height: 40px;
+       color: var(--text-primary);
+       word-break: break-all;
+       letter-spacing: 0.5px;
+   }
+   
+   /* Each character in transcript */
+   .char {
+       display: inline-block;
+       padding: 0 1px;
+       transition: all 0.15s ease;
+       border-radius: 2px;
+   }
+   
+   .char.active {
+       background: var(--neon-cyan);
+       color: var(--bg-primary);
+       box-shadow: 0 0 20px rgba(0, 255, 204, 0.5);
+       transform: scale(1.2);
+       font-weight: bold;
+       padding: 0 4px;
+   }
+   
+   /* Scrollbar styling for transcript if it overflows */
+   #transcript::-webkit-scrollbar {
+       width: 4px;
+       height: 4px;
+   }
+   
+   #transcript::-webkit-scrollbar-track {
+       background: rgba(0, 255, 204, 0.05);
+       border-radius: 10px;
+   }
+   
+   #transcript::-webkit-scrollbar-thumb {
+       background: var(--neon-cyan);
+       border-radius: 10px;
+   }
+   
+   /* ============================================================
+      Extra Decorative Elements – Glitch lines, scanlines
+      ============================================================ */
+   .container .glitch-line {
+       position: absolute;
+       left: 0;
+       right: 0;
+       height: 1px;
+       background: linear-gradient(90deg, transparent, rgba(0, 255, 204, 0.06), transparent);
+       pointer-events: none;
+   }
+   
+   .container .glitch-line:nth-child(1) { top: 10%; }
+   .container .glitch-line:nth-child(2) { top: 30%; }
+   .container .glitch-line:nth-child(3) { top: 70%; }
+   .container .glitch-line:nth-child(4) { top: 90%; }
+   
+   /* Scanning overlay (very subtle) */
+   .radar-container .scan-overlay {
+       position: absolute;
+       inset: 0;
+       background: repeating-linear-gradient(0deg, 
+           transparent, 
+           transparent 2px, 
+           rgba(0, 255, 204, 0.01) 2px, 
+           rgba(0, 255, 204, 0.01) 4px
+       );
+       pointer-events: none;
+       border-radius: 50%;
+       z-index: 0;
+   }
+   
+   /* ============================================================
+      Responsive Tweaks
+      ============================================================ */
+   @media (max-width: 600px) {
+       .container {
+           padding: 1.5rem 1rem;
+           border-radius: 24px;
+       }
+       h1 {
+           font-size: 2rem;
+           letter-spacing: 2px;
+       }
+       .light {
+           width: 80px;
+           height: 80px;
+       }
+       .radar-container {
+           height: 160px;
+       }
+       .radar-container::before {
+           width: 130px;
+           height: 130px;
+       }
+       .radar-container::after {
+           width: 180px;
+           height: 180px;
+       }
+       .radar-container .scan-line {
+           width: 110px;
+           height: 110px;
+       }
+       textarea {
+           font-size: 0.95rem;
+           height: 70px;
+       }
+       .buttons {
+           flex-direction: column;
+           gap: 10px;
+       }
+       button {
+           min-width: unset;
+           padding: 12px;
+       }
+       #transcript {
+           font-size: 1rem;
+       }
+   }
+   
+   @media (max-width: 400px) {
+       h1 {
+           font-size: 1.6rem;
+       }
+       .light {
+           width: 60px;
+           height: 60px;
+       }
+       .radar-container {
+           height: 120px;
+       }
+       .radar-container::before {
+           width: 100px;
+           height: 100px;
+       }
+       .radar-container::after {
+           width: 140px;
+           height: 140px;
+       }
+       .radar-container .scan-line {
+           width: 80px;
+           height: 80px;
+       }
+   }
+   
+   /* ============================================================
+      Utility – Fade-in animation for everything
+      ============================================================ */
+   .container {
+       animation: fadeUp 0.8s ease-out;
+   }
+   
+   @keyframes fadeUp {
+       0% { opacity: 0; transform: translateY(20px); }
+       100% { opacity: 1; transform: translateY(0); }
+   }
+   
+   /* ============================================================
+      Custom Selection
+      ============================================================ */
+   ::selection {
+       background: var(--neon-cyan);
+       color: var(--bg-primary);
+   }
+   
+   /* ============================================================
+      Focus visible for accessibility
+      ============================================================ */
+   button:focus-visible,
+   textarea:focus-visible {
+       outline: 2px solid var(--neon-cyan);
+       outline-offset: 2px;
+   }
